@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis & Materi Nahwu ASAS 1 - Kelas 10</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans (UI) & Amiri (Arabic Harakat) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            indigoRoyal: {
+              50: '#EEF2FF',
+              100: '#E0E7FF',
+              200: '#C7D2FE',
+              600: '#4F46E5',
+              800: '#3730A3',
+              900: '#1E1B4B',
+              950: '#131133',
+            },
+            amberWarm: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              500: '#F59E0B',
+              600: '#D97706',
+              700: '#B45309',
+            },
+            alabaster: '#FAF9F6',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            arabic: ['"Amiri"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #1E1B4B;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .arabic-text {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      line-height: 2.15;
+    }
+
+    .arabic-inline {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      display: inline-block;
+      font-size: 1.25em;
+      line-height: 1.8;
+      padding: 0 4px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F0EC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C7D2FE;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3730A3;
+    }
+
+    /* Slide Transition Animations */
+    .slide-enter-right {
+      animation: slideInRight 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .slide-enter-left {
+      animation: slideInLeft 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(36px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-36px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .glass-nav {
+      background: rgba(250, 249, 246, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amberWarm-100 selection:text-indigoRoyal-900">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-indigoRoyal-100">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 min-h-[4rem] py-2 flex items-center justify-between gap-2 sm:gap-3">
+      <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-indigoRoyal-900 text-amberWarm-500 flex items-center justify-center shadow-sm group-hover:bg-indigoRoyal-800 transition-colors">
+          <span class="font-arabic text-2xl font-bold leading-none pt-1">ن</span>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold text-indigoRoyal-900 tracking-tight leading-tight">NAHWU ASAS 1</h1>
+          <p class="text-[11px] font-medium text-slate-500">Grade 10 • Dars 1 – 6</p>
+        </div>
+      </button>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2">
+        <a href="https://zamwellproject.github.io/Diniyah/" class="btn-home px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-indigoRoyal-800 hover:bg-indigoRoyal-100/80 border border-indigoRoyal-200 flex items-center gap-1.5" title="Kembali ke Daftar Pelajaran">&larr; <span class="hidden sm:inline">Daftar Pelajaran</span><span class="sm:hidden">Pelajaran</span></a>
+        <button id="nav-home-btn" onclick="navigateTo('home')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-indigoRoyal-900 text-white shadow-sm">
+          Beranda Kuis
+        </button>
+        <button id="nav-materi-btn" onclick="navigateTo('materi')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-indigoRoyal-900 bg-amberWarm-100/80 hover:bg-amberWarm-100 border border-amberWarm-500/30 flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-amberWarm-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+          <span>Pelajari Materi</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="space-y-8">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigoRoyal-950 via-indigoRoyal-900 to-indigoRoyal-800 text-white p-6 sm:p-10 shadow-xl">
+        <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-amberWarm-500/10 blur-2xl pointer-events-none"></div>
+        <div class="absolute right-8 bottom-4 font-arabic text-8xl sm:text-9xl text-white/5 select-none pointer-events-none">النَّحْوُ</div>
+        
+        <div class="relative z-10 max-w-2xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-amberWarm-300 text-xs font-semibold tracking-wide">
+            <span>BANK SOAL & RINGKASAN KAIDAH</span>
+            <span>•</span>
+            <span>60 SOAL LENGKAP</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-snug">
+            Latihan Interaktif <span class="text-amberWarm-400">Ilmu Nahwu</span> ASAS 1 Kelas 10
+          </h2>
+          <p class="text-indigoRoyal-100 text-sm sm:text-base leading-relaxed">
+            Uji pemahamanmu melalui kuis slide bergeser per soal, koreksi jawaban otomatis, serta rangkuman khusus soal yang salah lengkap dengan kunci jawabannya.
+          </p>
+          
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <button onclick="startQuiz('all')" class="px-6 py-3.5 rounded-2xl bg-amberWarm-500 hover:bg-amberWarm-600 text-indigoRoyal-950 font-extrabold text-sm sm:text-base shadow-lg shadow-amberWarm-500/20 transition-all transform active:scale-95 flex items-center gap-2">
+              <span>Mulai Semua Soal (60)</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+            <button onclick="navigateTo('materi')" class="px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+              <span>Pelajari Materi Nahwu ASAS 1</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Settings Bar -->
+      <div class="bg-white rounded-2xl border border-indigoRoyal-100 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="text-sm font-bold text-indigoRoyal-900">Pengaturan Mode Kuis</h3>
+          <p class="text-xs text-slate-500">Sesuaikan pengalaman latihan sebelum memilih Dars di bawah</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" id="opt-instant-feedback" checked class="w-4 h-4 rounded text-indigoRoyal-800 focus:ring-indigoRoyal-600 border-slate-300">
+            <span class="text-xs sm:text-sm font-semibold text-slate-700">Koreksi Langsung saat Klik</span>
+          </label>
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" id="opt-shuffle" class="w-4 h-4 rounded text-indigoRoyal-800 focus:ring-indigoRoyal-600 border-slate-300">
+            <span class="text-xs sm:text-sm font-semibold text-slate-700">Acak Urutan Soal</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Dars Cards Grid -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-extrabold text-indigoRoyal-900">Pilih Latihan Per Dars (10 Soal / Dars)</h3>
+          <span class="text-xs font-semibold text-slate-500">Dars 1 – Dars 6</span>
+        </div>
+
+        <div id="dars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: MATERI ASAS 1 ==================== -->
+    <section id="view-materi" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-3xl border border-indigoRoyal-100 shadow-sm">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amberWarm-600">Ringkasan Kaidah & Contoh</span>
+          <h2 class="text-2xl font-extrabold text-indigoRoyal-900 mt-0.5">Pelajari Materi Nahwu ASAS 1</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">Pahami makna, pembagian, kaidah penting, dan contoh berharakat sebelum mengerjakan kuis.</p>
+        </div>
+        <button onclick="navigateTo('home')" class="self-start sm:self-center px-4 py-2.5 rounded-xl bg-indigoRoyal-50 hover:bg-indigoRoyal-100 text-indigoRoyal-900 text-xs sm:text-sm font-bold transition-colors">
+          ← Kembali ke Menu Kuis
+        </button>
+      </div>
+
+      <!-- Dars Tabs -->
+      <div id="materi-tabs" class="flex gap-2 overflow-x-auto pb-2">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Active Materi Content Card -->
+      <div id="materi-content" class="bg-white rounded-3xl border border-indigoRoyal-100 p-6 sm:p-8 shadow-sm space-y-6">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: QUIZ SLIDER ==================== -->
+    <section id="view-quiz" class="hidden space-y-5">
+      <!-- Quiz Header & Progress -->
+      <div class="bg-white rounded-2xl border border-indigoRoyal-100 p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <span id="quiz-badge" class="inline-block px-2.5 py-0.5 rounded-md bg-amberWarm-100 text-amberWarm-700 text-xs font-bold">Dars 1</span>
+            <h2 id="quiz-title" class="text-sm sm:text-base font-extrabold text-indigoRoyal-900 mt-1">أَنْوَاعُ الْكَلِمَةِ</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <div class="text-xs text-slate-500 font-medium">Progres Soal</div>
+              <div id="quiz-counter" class="text-sm sm:text-base font-extrabold text-indigoRoyal-900">1 / 10</div>
+            </div>
+            <button onclick="confirmExitQuiz()" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors" title="Keluar Kuis">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2 bg-indigoRoyal-50 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-indigoRoyal-800 to-amberWarm-500 transition-all duration-300" style="width: 10%"></div>
+        </div>
+
+        <!-- Number Navigator Pills -->
+        <div id="quiz-pills" class="flex gap-1.5 overflow-x-auto pt-1 pb-1">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Slide Question Card (Swipeable) -->
+      <div id="slide-wrapper" class="relative">
+        <div id="question-card" class="bg-white rounded-3xl border border-indigoRoyal-100 p-6 sm:p-8 shadow-md min-h-[380px] flex flex-col justify-between select-none">
+          <!-- Question & Options rendered here -->
+        </div>
+      </div>
+
+      <!-- Bottom Slide Controls -->
+      <div class="flex items-center justify-between gap-3 pt-1">
+        <button id="btn-prev" onclick="prevSlide()" class="px-5 py-3 rounded-2xl bg-white hover:bg-indigoRoyal-50 text-indigoRoyal-900 border border-indigoRoyal-200 font-bold text-sm transition-all disabled:opacity-40 disabled:pointer-events-none flex items-center gap-2 shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+          </svg>
+          <span>Sebelumnya</span>
+        </button>
+
+        <span class="hidden sm:inline text-xs text-slate-400 font-medium">Geser kartu atau gunakan tombol panah ← →</span>
+
+        <button id="btn-next" onclick="nextSlide()" class="px-6 py-3 rounded-2xl bg-indigoRoyal-900 hover:bg-indigoRoyal-800 text-white font-bold text-sm transition-all flex items-center gap-2 shadow-md">
+          <span id="btn-next-label">Selanjutnya</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: RESULTS & WRONG SUMMARY ==================== -->
+    <section id="view-result" class="hidden space-y-6">
+      <!-- Score Overview Card -->
+      <div class="bg-gradient-to-br from-indigoRoyal-950 via-indigoRoyal-900 to-indigoRoyal-800 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="space-y-2 text-center md:text-left">
+            <span class="inline-block px-3 py-1 rounded-full bg-amberWarm-500/20 text-amberWarm-300 text-xs font-bold tracking-wide">HASIL EVALUASI KUIS</span>
+            <h2 id="result-heading" class="text-2xl sm:text-3xl font-extrabold">Mumtaz! Latihan Selesai</h2>
+            <p id="result-subtext" class="text-indigoRoyal-200 text-sm max-w-lg">Berikut adalah rincian perolehan skormu serta rangkuman khusus soal-soal yang masih keliru beserta kunci jawabannya.</p>
+          </div>
+
+          <div class="flex items-center gap-4 bg-white/10 border border-white/15 rounded-2xl p-4 sm:p-5">
+            <div class="text-center px-3">
+              <div id="score-percent" class="text-3xl sm:text-4xl font-extrabold text-amberWarm-400">0%</div>
+              <div class="text-[11px] uppercase tracking-wider text-indigoRoyal-200 font-semibold mt-0.5">Nilai Akhir</div>
+            </div>
+            <div class="h-12 w-px bg-white/15"></div>
+            <div class="space-y-1 text-xs sm:text-sm">
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-emerald-300 font-semibold">✓ Benar:</span>
+                <span id="score-correct" class="font-bold">0</span>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-rose-300 font-semibold">✕ Salah / Kosong:</span>
+                <span id="score-wrong" class="font-bold">0</span>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-indigoRoyal-200 font-semibold">Total Soal:</span>
+                <span id="score-total" class="font-bold">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center gap-3">
+          <button id="btn-retry-wrong" onclick="retryWrongQuestions()" class="px-5 py-3 rounded-xl bg-amberWarm-500 hover:bg-amberWarm-600 text-indigoRoyal-950 font-extrabold text-xs sm:text-sm transition-all shadow-md">
+            Ulangi Hanya Soal yang Salah
+          </button>
+          <button onclick="restartCurrentQuiz()" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm transition-all">
+            Ulangi Semua Soal Ini
+          </button>
+          <button onclick="navigateTo('home')" class="px-5 py-3 rounded-xl bg-transparent hover:bg-white/10 text-indigoRoyal-200 hover:text-white font-semibold text-xs sm:text-sm transition-all">
+            Pilih Dars Lain
+          </button>
+        </div>
+      </div>
+
+      <!-- Wrong Answers Summary Section -->
+      <div id="wrong-summary-container" class="space-y-4">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-indigoRoyal-100 py-5 text-center text-xs text-slate-400">
+    Aplikasi Kuis & Materi Nahwu ASAS 1 (Grade 10) • Siap untuk GitHub Pages
+  </footer>
+
+  <!-- ==================== JAVASCRIPT DATA & LOGIC ==================== -->
+  <script>
+    // 1. DATA MATERI NAHWU ASAS 1 (DARS 1 - DARS 6)
+    const MATERI_DATA = [
+      {
+        id: 'dars1',
+        badge: 'Dars 1',
+        arabicTitle: 'الْكَلِمَةُ وَأَنْوَاعُهَا',
+        indoTitle: 'Al-Kalimah dan Pembagiannya',
+        summary: 'Dalam bahasa Arab, Al-Kalimah (الْكَلِمَةُ) berarti "kata", yaitu lafaz yang tersusun dari sebagian huruf hijaiyah dan memiliki makna.',
+        kaidah: [
+          'Al-Kalimah terbagi menjadi 3 jenis utama: Isim (الاسْمُ), Fi\'il (الْفِعْلُ), dan Harf (الْحَرْفُ).',
+          'Isim adalah kata benda/nama yang menunjukkan manusia, hewan, tumbuhan, benda mati, sifat, atau makna abstrak tanpa terikat waktu.',
+          'Fi\'il adalah kata kerja yang menunjukkan suatu perbuatan yang terikat dengan waktu (lampau, sekarang/akan datang, atau perintah).',
+          'Harf adalah kata tugas/sambung yang maknanya tidak akan sempurna kecuali jika bersambung dengan kata lain (Isim atau Fi\'il).'
+        ],
+        tableHeaders: ['Jenis Kata', 'Pengertian Singkat', 'Contoh dalam PDF', 'Arti'],
+        tableRows: [
+          ['الاسْمُ (Isim)', 'Kata benda / nama (tidak terikat waktu)', 'سَعِيدٌ ، بَيْتٌ ، حَدِيقَةٌ ، الْمَدْرَسَةِ', 'Sa\'id, rumah, taman, sekolah'],
+          ['الْفِعْلُ (Fi\'il)', 'Kata kerja (terikat waktu)', 'خَرَجَ ، ذَهَبَ ، يَتَعَلَّمُ', 'Telah keluar, telah pergi, sedang belajar'],
+          ['الْحَرْفُ (Harf)', 'Kata tugas (bermakna jika bersama kata lain)', 'فِي ، إِلَى', 'Di dalam, ke']
+        ]
+      },
+      {
+        id: 'dars2',
+        badge: 'Dars 2',
+        arabicTitle: 'دَلَالَاتُ الاسْمِ',
+        indoTitle: 'Cakupan Makna Isim (6 Dalalah)',
+        summary: 'Isim mencakup segala sesuatu yang dapat dinamai, baik berwujud maupun tidak berwujud. Berdasarkan kaidah Dars 2, Isim memiliki 6 cakupan makna (دَلَالَاتُ الاسْمِ).',
+        kaidah: [
+          'Isim tidak hanya terbatas pada nama orang, melainkan mencakup 6 kategori: Manusia (إِنْسَان), Hewan (حَيَوَان), Tumbuhan (نَبَات), Benda Mati (جَمَاد), Sifat (وَصْف), dan Makna Abstrak (مَعْنًى).',
+          'Setiap kata yang menunjukkan sesuatu selain manusia, hewan, dan tumbuhan (seperti sungai, rumah, batu) dikategorikan sebagai Jamad (بenda mati).',
+          'Kata sifat seperti kecil/besar/hijau masuk kategori Washf, sedangkan kata benda abstrak seperti aktivitas/pekerjaan masuk kategori Ma\'na.'
+        ],
+        tableHeaders: ['Kategori (الدَّلَالَة)', 'Penjelasan', 'Contoh dari Bank Soal'],
+        tableRows: [
+          ['١. إِنْسَانٌ (Manusia)', 'Nama orang atau sebutan manusia', 'خَالِدٌ ، فَاطِمَةُ'],
+          ['٢. حَيَوَانٌ (Hewan)', 'Segala jenis binatang', 'جَمَلٌ (unta) ، ثَوْرٌ (sapi jantan)'],
+          ['٣. نَبَاتٌ (Tumbuhan)', 'Buah, sayur, pohon, tanaman', 'خِيَارٌ (timun) ، طَمَاطِمُ (tomat)'],
+          ['٤. جَمَادٌ (Benda Mati)', 'Benda tak bernyawa / tempat', 'نَهْرٌ (sungai) ، قَرْيَةٌ (desa)'],
+          ['٥. وَصْفٌ (Sifat)', 'Kata yang menyifati sesuatu', 'صَغِيرٌ (kecil) ، خَضْرَاءُ (hijau)'],
+          ['٦. مَعْنًى (Makna)', 'Konsep abstrak / aktivitas', 'عَمَلٌ (pekerjaan) ، نَشَاطٌ (aktivitas)']
+        ]
+      },
+      {
+        id: 'dars3',
+        badge: 'Dars 3',
+        arabicTitle: 'أَنْوَاعُ الْفِعْلِ',
+        indoTitle: 'Pembagian Fi\'il Berdasarkan Waktu',
+        summary: 'Fi\'il (kata kerja) dalam bahasa Arab terbagi menjadi 3 macam berdasarkan waktu terjadinya perbuatan.',
+        kaidah: [
+          'Fi\'il Madhi (الْفِعْلُ الْمَاضِي): Kata kerja yang menunjukkan perbuatan yang telah selesai terjadi di masa lampau.',
+          'Fi\'il Mudhari\' (الْفِعْلُ الْمُضَارِعُ): Kata kerja yang menunjukkan perbuatan yang sedang berlangsung (sekarang) atau akan datang. Selalu diawali salah satu huruf Mudhara\'ah yang disingkat أَنَيْتُ (Hamzah أ، Nun ن، Ya ي، Ta ت).',
+          'Fi\'il Amr (فِعْلُ الْأَمْرِ): Kata kerja yang digunakan pembicara (مُتَكَلِّم) untuk meminta lawan bicara (مُخَاطَب) melakukan suatu pekerjaan.'
+        ],
+        tableHeaders: ['Jenis Fi\'il', 'Waktu / Fungsi', 'Ciri Khas', 'Contoh Soal'],
+        tableRows: [
+          ['الْفِعْلُ الْمَاضِي', 'Masa Lampau (telah terjadi)', 'Umumnya berharakat fathah di akhir', 'وَصَلَ ، الْتَحَقَ ، بَلَّغَ'],
+          ['الْفِعْلُ الْمُضَارِعُ', 'Sekarang & Akan Datang', 'Diawali huruf أ ، ن ، ي ، ت', 'أَدْرُسُ ، نَدْرُسُ ، يَدْرُسُ ، تَدْرُسُ ، أُرْسِلُ'],
+          ['فِعْلُ الْأَمْرِ', 'Perintah / Permintaan', 'Menunjukkan tuntutan kepada mukhathab', 'بَلِّغْ (sampaikanlah!)']
+        ]
+      },
+      {
+        id: 'dars4',
+        badge: 'Dars 4',
+        arabicTitle: 'أَقْسَامُ الْحَرْفِ',
+        indoTitle: 'Pembagian Harf Berdasarkan Kata yang Dimasukinya',
+        summary: 'Ditinjau dari kata yang bisa dimasukinya (Isim atau Fi\'il), Harf dalam ilmu Nahwu terbagi menjadi 3 kelompok (أَقْسَامُ الْحَرْفِ).',
+        kaidah: [
+          'Kelompok 1 (Khusus masuk pada Isim saja): Seperti huruf-huruf Jar (فِي ، عَلَى ، عَنْ ، الْبَاءُ ، الْكَافُ). Huruf ini tidak pernah masuk ke kata kerja.',
+          'Kelompok 2 (Khusus masuk pada Fi\'il saja): Seperti huruf Nashab dan Jazm (لَمْ ، لَنْ ، كَيْ ، أَنْ) serta huruf تَحْقِيق/تَقْلِيل (قَدْ).',
+          'Kelompok 3 (Musytarak / Bisa masuk pada Isim maupun Fi\'il): Seperti huruf Athaf (الْوَاوُ ، الْفَاءُ ، ثُمَّ).'
+        ],
+        tableHeaders: ['Kelompok Harf', 'Kaidah Penggunaan', 'Contoh Huruf'],
+        tableRows: [
+          ['النَّوْعُ الْأَوَّلُ (Khusus Isim)', 'Hanya masuk sebelum kata benda (Isim)', 'فِي ، عَلَى ، عَنْ ، الْبَاءُ ، الْكَافُ'],
+          ['النَّوْعُ الثَّانِي (Khusus Fi\'il)', 'Hanya masuk sebelum kata kerja (Fi\'il)', 'لَمْ ، لَنْ ، كَيْ ، أَنْ ، قَدْ'],
+          ['النَّوْعُ الثَّالِثُ (Isim & Fi\'il)', 'Dapat masuk pada Isim maupun Fi\'il', 'الْوَاوُ (dan) ، الْفَاءُ (maka) ، ثُمَّ (kemudian)']
+        ]
+      },
+      {
+        id: 'dars5',
+        badge: 'Dars 5',
+        arabicTitle: 'أَنْوَاعُ الْجُمْلَةِ',
+        indoTitle: 'Pembagian Kalimat Sempurna (Jumlah)',
+        summary: 'Al-Jumlah (الْجُمْلَةُ) adalah susunan kata yang memberikan pemahaman sempurna. Berdasarkan kata pertamanya, Jumlah terbagi menjadi 2 jenis.',
+        kaidah: [
+          'Jumlah Ismiyah (الْجُمْلَةُ الاسْمِيَّةُ): Kalimat yang diawali dengan Isim (kata benda), seperti kata berawalan ال atau nama orang.',
+          'Jumlah Fi\'liyah (الْجُمْلَةُ الْفِعْلِيَّةُ): Kalimat yang diawali dengan Fi\'il (kata kerja), baik Fi\'il Madhi, Mudhari\', maupun Amr.',
+          'Cara tercepat menentukan jenis jumlah adalah melihat kata paling pertama pada kalimat tersebut.'
+        ],
+        tableHeaders: ['Jenis Jumlah', 'Kata Pembuka', 'Contoh Kalimat dari PDF', 'Analisis Awal Kalimat'],
+        tableRows: [
+          ['الْجُمْلَةُ الاسْمِيَّةُ', 'Diawali Isim', 'الْأَنْهَارُ كَثِيرَةُ الْأَنْوَاعِ / الْأَلْوَانُ مُخْتَلِفَةٌ', 'الْأَنْهَارُ & الْأَلْوَانُ adalah Isim (ber-Alif Lam)'],
+          ['الْجُمْلَةُ الْفِعْلِيَّةُ', 'Diawali Fi\'il', 'خَلَقَ اللَّهُ الْأَشْجَارَ / نُحِبُّ الْأَزْهَارَ', 'خَلَقَ (Fi\'il Madhi) & نُحِبُّ (Fi\'il Mudhari\')']
+        ]
+      },
+      {
+        id: 'dars6',
+        badge: 'Dars 6',
+        arabicTitle: 'الْمُذَكَّرُ وَالْمُؤَنَّثُ',
+        indoTitle: 'Isim Mudzakkar dan Mu\'annats',
+        summary: 'Berdasarkan jenis kelamin/gender secara bahasa, Isim terbagi menjadi 2 jenis: Mudzakkar (laki-laki) dan Mu\'annats (perempuan).',
+        kaidah: [
+          'Isim Mudzakkar (الاسْمُ الْمُذَكَّرُ): Kata benda yang menunjukkan jenis laki-laki (baik manusia, hewan, maupun benda yang dianggap mudzakkar), seperti صَيَّادٌ ، رَجُلٌ ، فَأْرٌ.',
+          'Isim Mu\'annats (الاسْمُ الْمُؤَنَّثُ): Kata benda yang menunjukkan jenis perempuan, seperti فَاطِمَةُ ، شَبَكَةٌ ، كُبْرَى.',
+          'Tanda-tanda Ta\'nits (عَلَامَاتُ التَّأْنِيثِ) ada 3: Ta Marbuthah (ـة / ة), Alif Maqshurah (ى), dan Alif Mamdudah (اء).',
+          'Catatan Penting (Mu\'annats Ma\'nawi): Tidak semua Isim Mu\'annats memiliki tanda ta\'nits secara tertulis. Sebagian kata seperti يَدٌ (tangan) tetap dihukumi Mu\'annats meski tanpa tanda.'
+        ],
+        tableHeaders: ['Kategori / Tanda', 'Penjelasan', 'Contoh dari Soal'],
+        tableRows: [
+          ['الْمُذَكَّرُ (Mudzakkar)', 'Menunjukkan laki-laki (tanpa tanda ta\'nits)', 'صَيَّادٌ ، فَأْرٌ ، رَجُلٌ'],
+          ['التَّاءُ الْمَرْبُوطَةُ (ة)', 'Tanda mu\'annats paling umum', 'فَاطِمَةُ ، شَبَكَةٌ'],
+          ['الْأَلِفُ الْمَقْصُورَةُ (ى)', 'Alif bengkok di akhir kata sifat/isim', 'كُبْرَى'],
+          ['الْأَلِفُ الْمَمْدُودَةُ (اء)', 'Alif dan hamzah di akhir kata', 'خَضْرَاءُ ، صَحْرَاءُ'],
+          ['مُؤَنَّثٌ بِلَا عَلَامَةٍ', 'Mu\'annats secara makna tanpa tanda tertulis', 'يَدٌ (tangan)']
+        ]
+      }
+    ];
+
+    // 2. BANK SOAL NAHWU ASAS 1 G10 (60 SOAL + KUNCI JAWABAN RESMI)
+    const QUESTIONS_DATA = [
+      // ==================== DARS 1 ====================
+      {
+        id: 1, dars: 'dars1', darsName: 'Dars 1: أَنْوَاعُ الْكَلِمَةِ',
+        q: 'كَمْ نَوْعًا لِلْكَلِمَةِ فِي اللُّغَةِ الْعَرَبِيَّةِ؟',
+        options: { a: 'نَوْعَانِ', b: 'ثَلَاثَةُ أَنْوَاعٍ', c: 'أَرْبَعَةُ أَنْوَاعٍ', d: 'خَمْسَةُ أَنْوَاعٍ' },
+        answer: 'b',
+        explanation: 'Al-Kalimah (kata) dalam bahasa Arab terbagi menjadi 3 jenis (ثَلَاثَةُ أَنْوَاعٍ), yaitu Isim, Fi\'il, dan Harf.'
+      },
+      {
+        id: 2, dars: 'dars1', darsName: 'Dars 1: أَنْوَاعُ الْكَلِمَةِ',
+        q: 'مَا أَنْوَاعُ الْكَلِمَةِ؟',
+        options: { a: 'الْمَاضِي وَالْمُضَارِعُ وَالْأَمْرُ', b: 'الْمُذَكَّرُ وَالْمُؤَنَّثُ وَالْمُثَنَّى', c: 'الْمُفْرَدُ وَالْمُثَنَّى وَالْجَمْعُ', d: 'الاسْمُ وَالْفِعْلُ وَالْحَرْفُ' },
+        answer: 'd',
+        explanation: 'Tiga jenis kata dalam bahasa Arab adalah Isim (الاسْمُ), Fi\'il (الْفِعْلُ), dan Harf (الْحَرْفُ).'
+      },
+      {
+        id: 3, dars: 'dars1', darsName: 'Dars 1: أَنْوَاعُ الْكَلِمَةِ',
+        q: 'أَيُّ كَلِمَةٍ مِنَ الْكَلِمَاتِ الْآتِيَةِ تُعَدُّ اسْمًا؟',
+        options: { a: 'سَعِيدٌ', b: 'خَرَجَ', c: 'ذَهَبَ', d: 'يَتَعَلَّمُ' },
+        answer: 'a',
+        explanation: 'سَعِيدٌ (Sa\'id) adalah nama orang sehingga termasuk Isim, sedangkan خَرَجَ، ذَهَبَ، يَتَعَلَّمُ adalah Fi\'il.'
+      },
+      {
+        id: 4, dars: 'dars1', darsName: 'Dars 1: أَنْوَاعُ الْكَلِمَةِ',
+        q: 'مَا الْكَلِمَةُ الَّتِي تَدُلُّ عَلَى عَمَلٍ حَدَثَ فِي الزَّمَنِ الْمَاضِي؟',
+        options: { a: 'بَيْتٌ', b: 'فِي', c: 'خَرَجَ', d: 'حَدِيقَةٌ' },
+        answer: 'c',
+        explanation: 'خَرَجَ (telah keluar) adalah Fi\'il Madhi yang menunjukkan perbuatan di masa lampau.'
+      },
+      {
+        id: 5, dars: 'dars1', darsName: 'Dars 1: أَنْوَاعُ الْكَلِمَةِ',
+        q: 'مَا تَعْرِيفُ الْحَرْفِ؟',
+        options: { a: 'كَلِمَةٌ تُسَمِّي شَخْصًا', b: 'كَلِمَةٌ يَظْهَرُ مَعْنَاهَا مَعَ غَيْرِهَا مِنَ الْكَلِمَاتِ', c: 'كَلِمَةٌ تَدُلُّ عَلَى عَمَلٍ', d: 'كَلِمَةٌ تَدُلُّ عَلَى زَمَنٍ مَاضٍ فَقَطْ' },
+        answer: 'b',
+        explanation: 'Harf adalah kata yang maknanya baru tampak jelas apabila digabungkan dengan kata lainnya.'
+      },
+      {
+        id: 6, dars: 'dars1', darsName: 'Dars 1: أَنْوَاعُ الْكَلِمَةِ',
+        q: 'أَيٌّ مِمَّا يَأْتِي مِثَالٌ لِلْفِعْلِ الْمُضَارِعِ؟',
+        options: { a: 'سَعِيدٌ', b: 'خَرَجَ', c: 'بَيْتٌ', d: 'يَتَعَلَّمُ' },
+        answer: 'd',
+        explanation: 'يَتَعَلَّمُ (sedang belajar) adalah Fi\'il Mudhari\' yang diawali huruf Ya Mudhara\'ah.'
+      },
+      {
+        id: 7, dars: 'dars1', darsName: 'Dars 1: أَنْوَاعُ الْكَلِمَةِ',
+        q: 'أَيُّ الْكَلِمَاتِ الْآتِيَةِ تُعَدُّ حَرْفًا؟',
+        options: { a: 'إِلَى', b: 'حَدِيقَةٌ', c: 'ذَهَبَ', d: 'سَعِيدٌ' },
+        answer: 'a',
+        explanation: 'إِلَى (ke) termasuk salah satu huruf Jar (Harf).'
+      },
+      {
+        id: 8, dars: 'dars1', darsName: 'Dars 1: أَنْوَاعُ الْكَلِمَةِ',
+        q: 'مَاذَا يُقْصَدُ بِالْكَلِمَةِ؟',
+        options: { a: 'صَوْتٌ لَا يَتَأَلَّفُ مِنْ حُرُوفٍ', b: 'جُمْلَةٌ تَتَكَوَّنُ مِنْ كَلِمَاتٍ كَثِيرَةٍ', c: 'لَفْظٌ يَتَأَلَّفُ مِنْ بَعْضِ حُرُوفِ الْهِجَاءِ', d: 'كِتَابٌ يَحْتَوِي عَلَى حُرُوفٍ' },
+        answer: 'c',
+        explanation: 'Al-Kalimah menurut kaidah Dars 1 adalah lafaz yang tersusun dari sebagian huruf hijaiyah.'
+      },
+      {
+        id: 9, dars: 'dars1', darsName: 'Dars 1: أَنْوَاعُ الْكَلِمَةِ',
+        q: 'فِي الْجُمْلَةِ «ذَهَبَ سَعِيدٌ إِلَى الْبَيْتِ»، مَا نَوْعُ كَلِمَةِ «إِلَى»؟',
+        options: { a: 'اسْمٌ', b: 'فِعْلٌ', c: 'فِعْلٌ مُضَارِعٌ', d: 'حَرْفٌ' },
+        answer: 'd',
+        explanation: 'Kata «إِلَى» dalam kalimat tersebut berjenis Harf (huruf jar).'
+      },
+      {
+        id: 10, dars: 'dars1', darsName: 'Dars 1: أَنْوَاعُ الْكَلِمَةِ',
+        q: 'فِي الْجُمْلَةِ «يَتَعَلَّمُ سَعِيدٌ فِي الْمَدْرَسَةِ»، مَا تَرْتِيبُ أَنْوَاعِ الْكَلِمَاتِ «يَتَعَلَّمُ، سَعِيدٌ، فِي»؟',
+        options: { a: 'اسْمٌ، حَرْفٌ، فِعْلٌ', b: 'فِعْلٌ، اسْمٌ، حَرْفٌ', c: 'حَرْفٌ، فِعْلٌ، اسْمٌ', d: 'فِعْلٌ، حَرْفٌ، اسْمٌ' },
+        answer: 'b',
+        explanation: 'يَتَعَلَّمُ (Fi\'il), سَعِيدٌ (Isim), dan فِي (Harf).'
+      },
+
+      // ==================== DARS 2 ====================
+      {
+        id: 11, dars: 'dars2', darsName: 'Dars 2: دَلَالَاتُ الاسْمِ',
+        q: 'عَلَى مَاذَا يَدُلُّ الاسْمُ؟',
+        options: { a: 'عَلَى الْإِنْسَانِ فَقَطْ', b: 'عَلَى الْحَيَوَانِ فَقَطْ', c: 'عَلَى الْإِنْسَانِ وَالْحَيَوَانِ فَقَطْ', d: 'عَلَى الْإِنْسَانِ وَالْحَيَوَانِ وَالنَّبَاتِ وَالْجَمَادِ وَالْوَصْفِ وَالْمَعْنَى' },
+        answer: 'd',
+        explanation: 'Isim mencakup 6 makna: manusia, hewan, tumbuhan, benda mati, sifat, dan makna abstrak.'
+      },
+      {
+        id: 12, dars: 'dars2', darsName: 'Dars 2: دَلَالَاتُ الاسْمِ',
+        q: 'أَيُّ كَلِمَةٍ مِنَ الْكَلِمَاتِ الْآتِيَةِ تَدُلُّ عَلَى إِنْسَانٍ؟',
+        options: { a: 'جَمَلٌ', b: 'خَالِدٌ', c: 'نَهْرٌ', d: 'خِيَارٌ' },
+        answer: 'b',
+        explanation: 'خَالِدٌ (Khalid) adalah nama manusia (إِنْسَان).'
+      },
+      {
+        id: 13, dars: 'dars2', darsName: 'Dars 2: دَلَالَاتُ الاسْمِ',
+        q: 'مَا الْكَلِمَةُ الَّتِي تَدُلُّ عَلَى حَيَوَانٍ؟',
+        options: { a: 'فَاطِمَةُ', b: 'طَمَاطِمُ', c: 'ثَوْرٌ', d: 'قَرْيَةٌ' },
+        answer: 'c',
+        explanation: 'ثَوْرٌ artinya sapi jantan/banteng, sehingga menunjukkan hewan (حَيَوَان).'
+      },
+      {
+        id: 14, dars: 'dars2', darsName: 'Dars 2: دَلَالَاتُ الاسْمِ',
+        q: 'أَيٌّ مِمَّا يَأْتِي مِثَالٌ لِلنَّبَاتِ؟',
+        options: { a: 'خِيَارٌ', b: 'جَمَلٌ', c: 'نَهْرٌ', d: 'خَالِدٌ' },
+        answer: 'a',
+        explanation: 'خِيَارٌ artinya mentimun, termasuk kategori tumbuhan (نَبَات).'
+      },
+      {
+        id: 15, dars: 'dars2', darsName: 'Dars 2: دَلَالَاتُ الاسْمِ',
+        q: 'مَا الْكَلِمَةُ الَّتِي تَدُلُّ عَلَى الْجَمَادِ؟',
+        options: { a: 'فَاطِمَةُ', b: 'نَشَاطٌ', c: 'خَضْرَاءُ', d: 'نَهْرٌ' },
+        answer: 'd',
+        explanation: 'نَهْرٌ (sungai) termasuk benda tak bernyawa / Jamad (جَمَاد).'
+      },
+      {
+        id: 16, dars: 'dars2', darsName: 'Dars 2: دَلَالَاتُ الاسْمِ',
+        q: 'أَيُّ كَلِمَةٍ تَدُلُّ عَلَى وَصْفٍ؟',
+        options: { a: 'عَمَلٌ', b: 'صَغِيرٌ', c: 'جَمَلٌ', d: 'خَالِدٌ' },
+        answer: 'b',
+        explanation: 'صَغِيرٌ (kecil) adalah kata sifat (وَصْف).'
+      },
+      {
+        id: 17, dars: 'dars2', darsName: 'Dars 2: دَلَالَاتُ الاسْمِ',
+        q: 'مَا الْمِثَالُ الَّذِي يَدُلُّ عَلَى مَعْنًى؟',
+        options: { a: 'ثَوْرٌ', b: 'قَرْيَةٌ', c: 'نَشَاطٌ', d: 'طَمَاطِمُ' },
+        answer: 'c',
+        explanation: 'نَشَاطٌ (aktivitas/kegiatan) menunjukkan konsep abstrak / Ma\'na (مَعْنًى).'
+      },
+      {
+        id: 18, dars: 'dars2', darsName: 'Dars 2: دَلَالَاتُ الاسْمِ',
+        q: 'كَمْ نَوْعًا مِنَ الدَّلَالَاتِ ذُكِرَتْ فِي الْقَاعِدَةِ؟',
+        options: { a: 'أَرْبَعَةُ أَنْوَاعٍ', b: 'خَمْسَةُ أَنْوَاعٍ', c: 'سَبْعَةُ أَنْوَاعٍ', d: 'سِتَّةُ أَنْوَاعٍ' },
+        answer: 'd',
+        explanation: 'Ada 6 jenis makna isim (سِتَّةُ أَنْوَاعٍ) yang disebutkan dalam kaidah.'
+      },
+      {
+        id: 19, dars: 'dars2', darsName: 'Dars 2: دَلَالَاتُ الاسْمِ',
+        q: 'إِذَا كَانَتِ الْكَلِمَةُ تَدُلُّ عَلَى شَيْءٍ لَيْسَ إِنْسَانًا وَلَا حَيَوَانًا وَلَا نَبَاتًا، مِثْلَ «نَهْرٍ»، فَإِلَى أَيِّ نَوْعٍ تَنْتَمِي؟',
+        options: { a: 'الْجَمَادِ', b: 'الْإِنْسَانِ', c: 'الْوَصْفِ', d: 'الْمَعْنَى' },
+        answer: 'a',
+        explanation: 'Sesuatu yang bukan manusia, hewan, maupun tumbuhan seperti sungai termasuk kategori Jamad (الْجَمَاد).'
+      },
+      {
+        id: 20, dars: 'dars2', darsName: 'Dars 2: دَلَالَاتُ الاسْمِ',
+        q: 'فِي الْكَلِمَاتِ «خَالِدٌ، جَمَلٌ، خِيَارٌ، نَهْرٌ، صَغِيرٌ، عَمَلٌ»، مَا تَرْتِيبُ دَلَالَاتِهَا؟',
+        options: { a: 'إِنْسَانٌ، نَبَاتٌ، حَيَوَانٌ، جَمَادٌ، مَعْنًى، وَصْفٌ', b: 'إِنْسَانٌ، حَيَوَانٌ، نَبَاتٌ، جَمَادٌ، وَصْفٌ، مَعْنًى', c: 'حَيَوَانٌ، إِنْسَانٌ، نَبَاتٌ، وَصْفٌ، جَمَادٌ، مَعْنًى', d: 'إِنْسَانٌ، حَيَوَانٌ، جَمَادٌ، نَبَاتٌ، مَعْنًى، وَصْفٌ' },
+        answer: 'b',
+        explanation: 'Urutannya: خَالِدٌ (إنسان), جَمَلٌ (حيوان), خِيَارٌ (نبات), نَهْرٌ (جماد), صَغِيرٌ (وصف), عَمَلٌ (معنى).'
+      },
+
+      // ==================== DARS 3 ====================
+      {
+        id: 21, dars: 'dars3', darsName: 'Dars 3: أَنْوَاعُ الْفِعْلِ',
+        q: 'مَا الْفِعْلُ الَّذِي يَدُلُّ عَلَى عَمَلٍ فِي الزَّمَنِ الْمَاضِي؟',
+        options: { a: 'الْفِعْلُ الْمُضَارِعُ', b: 'فِعْلُ الْأَمْرِ', c: 'الْفِعْلُ الْمَاضِي', d: 'الاسْمُ' },
+        answer: 'c',
+        explanation: 'Kata kerja yang menunjukkan waktu lampau adalah Al-Fi\'lu Al-Madhi (الْفِعْلُ الْمَاضِي).'
+      },
+      {
+        id: 22, dars: 'dars3', darsName: 'Dars 3: أَنْوَاعُ الْفِعْلِ',
+        q: 'كَمْ نَوْعًا لِلْفِعْلِ فِي اللُّغَةِ الْعَرَبِيَّةِ؟',
+        options: { a: 'نَوْعَانِ', b: 'ثَلَاثَةُ أَنْوَاعٍ', c: 'أَرْبَعَةُ أَنْوَاعٍ', d: 'خَمْسَةُ أَنْوَاعٍ' },
+        answer: 'b',
+        explanation: 'Fi\'il terbagi menjadi 3 macam: Madhi, Mudhari\', dan Amr.'
+      },
+      {
+        id: 23, dars: 'dars3', darsName: 'Dars 3: أَنْوَاعُ الْفِعْلِ',
+        q: 'أَيُّ الْأَفْعَالِ الْآتِيَةِ مِنَ الْفِعْلِ الْمَاضِي؟',
+        options: { a: 'أَدْرُسُ', b: 'نَدْرُسُ', c: 'بَلِّغْ', d: 'وَصَلَ' },
+        answer: 'd',
+        explanation: 'وَصَلَ (telah sampai) adalah Fi\'il Madhi. Sedangkan أَدْرُسُ/نَدْرُسُ adalah Mudhari\', dan بَلِّغْ adalah Amr.'
+      },
+      {
+        id: 24, dars: 'dars3', darsName: 'Dars 3: أَنْوَاعُ الْفِعْلِ',
+        q: 'الْفِعْلُ الْمُضَارِعُ يَدُلُّ عَلَى عَمَلٍ فِي الزَّمَنِ ......',
+        options: { a: 'الْمَاضِي فَقَطْ', b: 'الْحَاضِرِ وَالْمُسْتَقْبَلِ', c: 'الْمَاضِي وَالْحَاضِرِ', d: 'الْمَاضِي وَالْمُسْتَقْبَلِ' },
+        answer: 'b',
+        explanation: 'Fi\'il Mudhari\' menunjukkan kejadian pada masa sekarang (الْحَاضِر) dan masa akan datang (الْمُسْتَقْبَل).'
+      },
+      {
+        id: 25, dars: 'dars3', darsName: 'Dars 3: أَنْوَاعُ الْفِعْلِ',
+        q: 'أَيُّ الْأَفْعَالِ الْآتِيَةِ فِعْلُ أَمْرٍ؟',
+        options: { a: 'الْتَحَقَ', b: 'أُرْسِلُ', c: 'بَلِّغْ', d: 'يَدْرُسُ' },
+        answer: 'c',
+        explanation: 'بَلِّغْ (sampaikanlah!) adalah Fi\'il Amr (kata kerja perintah).'
+      },
+      {
+        id: 26, dars: 'dars3', darsName: 'Dars 3: أَنْوَاعُ الْفِعْلِ',
+        q: 'بِمَاذَا يَبْدَأُ الْفِعْلُ الْمُضَارِعُ؟',
+        options: { a: 'بِالْهَمْزَةِ أَوِ النُّونِ أَوِ الْيَاءِ أَوِ التَّاءِ', b: 'بِالْأَلِفِ فَقَطْ', c: 'بِالْمِيمِ فَقَطْ', d: 'بِاللَّامِ فَقَطْ' },
+        answer: 'a',
+        explanation: 'Fi\'il Mudhari\' diawali huruf Mudhara\'ah: Hamzah (أ), Nun (ن), Ya (ي), atau Ta (ت).'
+      },
+      {
+        id: 27, dars: 'dars3', darsName: 'Dars 3: أَنْوَاعُ الْفِعْلِ',
+        q: 'مَا نَوْعُ الْفِعْلِ «أَدْرُسُ»؟',
+        options: { a: 'فِعْلُ الْأَمْرِ', b: 'الْفِعْلُ الْمَاضِي', c: 'الْفِعْلُ الْمُضَارِعُ', d: 'الاسْمُ' },
+        answer: 'c',
+        explanation: 'أَدْرُسُ (saya sedang belajar) diawali Hamzah Mudhara\'ah sehingga berjenis Fi\'il Mudhari\'.'
+      },
+      {
+        id: 28, dars: 'dars3', darsName: 'Dars 3: أَنْوَاعُ الْفِعْلِ',
+        q: 'مَا الْفِعْلُ الَّذِي يَدُلُّ عَلَى عَمَلٍ يَطْلُبُهُ الْمُتَكَلِّمُ مِنَ الْمُخَاطَبِ؟',
+        options: { a: 'الْفِعْلُ الْمَاضِي', b: 'الْفِعْلُ الْمُضَارِعُ', c: 'الاسْمُ', d: 'فِعْلُ الْأَمْرِ' },
+        answer: 'd',
+        explanation: 'Fi\'il Amr adalah kata kerja yang menuntut lawan bicara (mukhathab) untuk melakukan sesuatu.'
+      },
+      {
+        id: 29, dars: 'dars3', darsName: 'Dars 3: أَنْوَاعُ الْفِعْلِ',
+        q: 'أَيُّ مَجْمُوعَةٍ تَحْتَوِي عَلَى أَفْعَالٍ مُضَارِعَةٍ فَقَطْ؟',
+        options: { a: 'وَصَلَ، الْتَحَقَ، بَلِّغْ', b: 'أَدْرُسُ، نَدْرُسُ، يَدْرُسُ، تَدْرُسُ', c: 'بَلِّغْ، أَدْرُسُ، وَصَلَ', d: 'الْتَحَقَ، أُرْسِلُ، بَلِّغْ' },
+        answer: 'b',
+        explanation: 'Kelompok أَدْرُسُ، نَدْرُسُ، يَدْرُسُ، تَدْرُسُ semuanya diawali huruf mudhara\'ah (أ، ن، ي، ت).'
+      },
+      {
+        id: 30, dars: 'dars3', darsName: 'Dars 3: أَنْوَاعُ الْفِعْلِ',
+        q: 'إِذَا أَرَادَ الْمُتَكَلِّمُ أَنْ يَطْلُبَ مِنَ الْمُخَاطَبِ إِبْلَاغَ شَيْءٍ، فَأَيَّ فِعْلٍ يَسْتَخْدِمُ؟',
+        options: { a: 'بَلِّغْ', b: 'بَلَّغَ', c: 'يُبَلِّغُ', d: 'أُبَلِّغُ' },
+        answer: 'a',
+        explanation: 'Untuk memerintah menyampaikan sesuatu, digunakan Fi\'il Amr yaitu بَلِّغْ.'
+      },
+
+      // ==================== DARS 4 ====================
+      {
+        id: 31, dars: 'dars4', darsName: 'Dars 4: أَقْسَامُ الْحَرْفِ',
+        q: 'كَمْ نَوْعًا لِلْحَرْفِ؟',
+        options: { a: 'نَوْعَانِ', b: 'ثَلَاثَةُ أَنْوَاعٍ', c: 'أَرْبَعَةُ أَنْوَاعٍ', d: 'خَمْسَةُ أَنْوَاعٍ' },
+        answer: 'b',
+        explanation: 'Harf terbagi menjadi 3 jenis: khusus masuk Isim, khusus masuk Fi\'il, dan bisa masuk keduanya.'
+      },
+      {
+        id: 32, dars: 'dars4', darsName: 'Dars 4: أَقْسَامُ الْحَرْفِ',
+        q: 'أَيُّ الْحُرُوفِ الْآتِيَةِ يَدْخُلُ عَلَى الْفِعْلِ فَقَطْ؟',
+        options: { a: 'فِي', b: 'عَلَى', c: 'لَنْ', d: 'عَنْ' },
+        answer: 'c',
+        explanation: 'لَنْ (tidak akan) adalah huruf nashab yang khusus masuk pada Fi\'il Mudhari\'.'
+      },
+      {
+        id: 33, dars: 'dars4', darsName: 'Dars 4: أَقْسَامُ الْحَرْفِ',
+        q: 'الْحَرْفُ الَّذِي يَدْخُلُ عَلَى الاسْمِ فَقَطْ هُوَ ......',
+        options: { a: 'كَيْ', b: 'قَدْ', c: 'لَمْ', d: 'فِي' },
+        answer: 'd',
+        explanation: 'فِي (di dalam) adalah huruf jar yang khusus masuk pada Isim saja.'
+      },
+      {
+        id: 34, dars: 'dars4', darsName: 'Dars 4: أَقْسَامُ الْحَرْفِ',
+        q: 'أَيُّ الْحُرُوفِ الْآتِيَةِ يَدْخُلُ عَلَى الاسْمِ وَالْفِعْلِ؟',
+        options: { a: 'ثُمَّ', b: 'عَنْ', c: 'لَنْ', d: 'الْبَاءُ' },
+        answer: 'a',
+        explanation: 'ثُمَّ (kemudian) adalah huruf athaf yang dapat masuk ke Isim maupun Fi\'il.'
+      },
+      {
+        id: 35, dars: 'dars4', darsName: 'Dars 4: أَقْسَامُ الْحَرْفِ',
+        q: 'مِنْ أَمْثِلَةِ الْحُرُوفِ الَّتِي تَدْخُلُ عَلَى الْفِعْلِ فَقَطْ ......',
+        options: { a: 'عَنْ وَفِي', b: 'عَلَى وَالْبَاءُ', c: 'لَمْ وَقَدْ', d: 'الْفَاءُ وَالْوَاوُ' },
+        answer: 'c',
+        explanation: 'لَمْ dan قَدْ keduanya merupakan huruf yang hanya masuk pada Fi\'il.'
+      },
+      {
+        id: 36, dars: 'dars4', darsName: 'Dars 4: أَقْسَامُ الْحَرْفِ',
+        q: 'كَمْ قِسْمًا لِلْحَرْفِ مِنْ حَيْثُ دُخُولُهُ عَلَى الاسْمِ وَالْفِعْلِ؟',
+        options: { a: 'قِسْمٌ وَاحِدٌ', b: 'قِسْمَانِ', c: 'ثَلَاثَةُ أَقْسَامٍ', d: 'أَرْبَعَةُ أَقْسَامٍ' },
+        answer: 'c',
+        explanation: 'Dari segi kata yang dimasukinya, Harf terbagi menjadi 3 bagian (ثَلَاثَةُ أَقْسَامٍ).'
+      },
+      {
+        id: 37, dars: 'dars4', darsName: 'Dars 4: أَقْسَامُ الْحَرْفِ',
+        q: 'أَيُّ الْمَجْمُوعَاتِ الْآتِيَةِ تَحْتَوِي عَلَى حُرُوفٍ تَدْخُلُ عَلَى الاسْمِ فَقَطْ؟',
+        options: { a: 'لَمْ، لَنْ، كَيْ', b: 'عَنْ، عَلَى، فِي', c: 'الْفَاءُ، الْوَاوُ، ثُمَّ', d: 'قَدْ، أَنْ، لَمْ' },
+        answer: 'b',
+        explanation: 'عَنْ، عَلَى، فِي adalah huruf-huruf jar yang hanya masuk pada Isim.'
+      },
+      {
+        id: 38, dars: 'dars4', darsName: 'Dars 4: أَقْسَامُ الْحَرْفِ',
+        q: 'الْحَرْفُ «كَيْ» يَدْخُلُ عَلَى ......',
+        options: { a: 'الاسْمِ فَقَطْ', b: 'الاسْمِ وَالْفِعْلِ', c: 'الْفِعْلِ فَقَطْ', d: 'الاسْمِ وَالْحَرْفِ' },
+        answer: 'c',
+        explanation: 'كَيْ (supaya) adalah huruf nashab yang hanya masuk pada Fi\'il.'
+      },
+      {
+        id: 39, dars: 'dars4', darsName: 'Dars 4: أَقْسَامُ الْحَرْفِ',
+        q: 'أَيُّ الْحُرُوفِ الْآتِيَةِ لَيْسَ مِنَ النَّوْعِ الَّذِي يَدْخُلُ عَلَى الاسْمِ فَقَطْ؟',
+        options: { a: 'عَنْ', b: 'الْكَافُ', c: 'الْبَاءُ', d: 'لَنْ' },
+        answer: 'd',
+        explanation: 'عَنْ، الْكَافُ، الْْبَاءُ semuanya khusus masuk Isim, sedangkan لَنْ masuk pada Fi\'il.'
+      },
+      {
+        id: 40, dars: 'dars4', darsName: 'Dars 4: أَقْسَامُ الْحَرْفِ',
+        q: 'إِذَا وَجَدْنَا حَرْفًا يَدْخُلُ عَلَى الاسْمِ وَالْفِعْلِ، فَإِلَى أَيِّ نَوْعٍ يَنْتَمِي؟',
+        options: { a: 'النَّوْعِ الْأَوَّلِ', b: 'النَّوْعِ الثَّانِي', c: 'النَّوْعِ الثَّالِثِ', d: 'لَا يَنْتَمِي إِلَى أَيِّ نَوْعٍ' },
+        answer: 'c',
+        explanation: 'Sesuai urutan kaidah Dars 4, kelompok ketiga (النَّوْعُ الثَّالِثُ) adalah huruf yang masuk pada Isim dan Fi\'il.'
+      },
+
+      // ==================== DARS 5 ====================
+      {
+        id: 41, dars: 'dars5', darsName: 'Dars 5: أَنْوَاعُ الْجُمْلَةِ',
+        q: 'كَمْ نَوْعًا لِلْجُمْلَةِ فِي اللُّغَةِ الْعَرَبِيَّةِ؟',
+        options: { a: 'نَوْعَانِ', b: 'ثَلَاثَةُ أَنْوَاعٍ', c: 'أَرْبَعَةُ أَنْوَاعٍ', d: 'خَمْسَةُ أَنْوَاعٍ' },
+        answer: 'a',
+        explanation: 'Jumlah (kalimat) terbagi menjadi 2 jenis (نَوْعَانِ): Jumlah Ismiyah dan Jumlah Fi\'liyah.'
+      },
+      {
+        id: 42, dars: 'dars5', darsName: 'Dars 5: أَنْوَاعُ الْجُمْلَةِ',
+        q: 'مَا الْجُمْلَةُ الاسْمِيَّةُ؟',
+        options: { a: 'الْجُمْلَةُ الْمَبْدُوءَةُ بِفِعْلٍ', b: 'الْجُمْلَةُ الْمَبْدُوءَةُ بِاسْمٍ', c: 'الْجُمْلَةُ الْمَبْدُوءَةُ بِحَرْفٍ', d: 'الْجُمْلَةُ الْمَبْدُوءَةُ بِفِعْلِ أَمْرٍ' },
+        answer: 'b',
+        explanation: 'Jumlah Ismiyah adalah kalimat yang diawali dengan Isim (الْمَبْدُوءَةُ بِاسْمٍ).'
+      },
+      {
+        id: 43, dars: 'dars5', darsName: 'Dars 5: أَنْوَاعُ الْجُمْلَةِ',
+        q: 'أَيُّ الْجُمَلِ الْآتِيَةِ جُمْلَةٌ اسْمِيَّةٌ؟',
+        options: { a: 'خَلَقَ اللَّهُ الْأَشْجَارَ', b: 'نُحِبُّ الْأَزْهَارَ', c: 'الْأَنْهَارُ كَثِيرَةُ الْأَنْوَاعِ', d: 'ذَهَبَ الطَّالِبُ' },
+        answer: 'c',
+        explanation: 'الْأَنْهَارُ كَثِيرَةُ الْأَنْوَاعِ diawali oleh kata الْأَنْهَارُ (Isim), sehingga termasuk Jumlah Ismiyah.'
+      },
+      {
+        id: 44, dars: 'dars5', darsName: 'Dars 5: أَنْوَاعُ الْجُمْلَةِ',
+        q: 'الْجُمْلَةُ الْفِعْلِيَّةُ هِيَ الْجُمْلَةُ الْمَبْدُوءَةُ بِـ ......',
+        options: { a: 'اسْمٍ', b: 'حَرْفٍ', c: 'ضَمِيرٍ', d: 'فِعْلٍ' },
+        answer: 'd',
+        explanation: 'Jumlah Fi\'liyah adalah kalimat yang diawali dengan kata kerja / Fi\'il (بِفِعْلٍ).'
+      },
+      {
+        id: 45, dars: 'dars5', darsName: 'Dars 5: أَنْوَاعُ الْجُمْلَةِ',
+        q: 'مَا نَوْعُ الْجُمْلَةِ «خَلَقَ اللَّهُ الْأَشْجَارَ»؟',
+        options: { a: 'جُمْلَةٌ اسْمِيَّةٌ', b: 'جُمْلَةٌ فِعْلِيَّةٌ', c: 'شِبْهُ جُمْلَةٍ', d: 'كَلِمَةٌ مُفْرَدَةٌ' },
+        answer: 'b',
+        explanation: 'Kalimat ini diawali oleh kata خَلَقَ (telah menciptakan) yang merupakan Fi\'il Madhi, sehingga disebut Jumlah Fi\'liyah.'
+      },
+      {
+        id: 46, dars: 'dars5', darsName: 'Dars 5: أَنْوَاعُ الْجُمْلَةِ',
+        q: 'بِمَاذَا تَبْدَأُ الْجُمْلَةُ الاسْمِيَّةُ؟',
+        options: { a: 'بِاسْمٍ', b: 'بِفِعْلٍ', c: 'بِحَرْفٍ', d: 'بِفِعْلِ أَمْرٍ' },
+        answer: 'a',
+        explanation: 'Jumlah Ismiyah selalu diawali oleh Isim (بِاسْمٍ).'
+      },
+      {
+        id: 47, dars: 'dars5', darsName: 'Dars 5: أَنْوَاعُ الْجُمْلَةِ',
+        q: 'مَا نَوْعُ الْجُمْلَةِ «نُحِبُّ الْأَزْهَارَ»؟',
+        options: { a: 'جُمْلَةٌ اسْمِيَّةٌ', b: 'جُمْلَةٌ فِعْلِيَّةٌ', c: 'جُمْلَةٌ اسْمِيَّةٌ وَفِعْلِيَّةٌ', d: 'لَيْسَتْ جُمْلَةً' },
+        answer: 'b',
+        explanation: 'نُحِبُّ (kami menyukai) adalah Fi\'il Mudhari\', maka kalimat ini adalah Jumlah Fi\'liyah.'
+      },
+      {
+        id: 48, dars: 'dars5', darsName: 'Dars 5: أَنْوَاعُ الْجُمْلَةِ',
+        q: 'أَيُّ الْجُمَلِ الْآتِيَةِ تَبْدَأُ بِاسْمٍ؟',
+        options: { a: 'يَكْتُبُ مُحَمَّدٌ', b: 'قَرَأَ الطَّالِبُ', c: 'الْأَلْوَانُ مُخْتَلِفَةٌ', d: 'نَحْنُ نَدْرُسُ' },
+        answer: 'c',
+        explanation: 'الْأَلْوَانُ (warna-warna) adalah Isim yang ditandai dengan Alif Lam (ال).'
+      },
+      {
+        id: 49, dars: 'dars5', darsName: 'Dars 5: أَنْوَاعُ الْجُمْلَةِ',
+        q: 'إِذَا بَدَأَتِ الْجُمْلَةُ بِكَلِمَةِ «الْأَنْهَارُ»، فَمَا نَوْعُهَا؟',
+        options: { a: 'جُمْلَةٌ فِعْلِيَّةٌ', b: 'جُمْلَةٌ اسْمِيَّةٌ', c: 'فِعْلٌ مَاضٍ', d: 'فِعْلٌ مُضَارِعٌ' },
+        answer: 'b',
+        explanation: 'Karena الْأَنْهَارُ adalah Isim, kalimat yang diawali dengannya adalah Jumlah Ismiyah.'
+      },
+      {
+        id: 50, dars: 'dars5', darsName: 'Dars 5: أَنْوَاعُ الْجُمْلَةِ',
+        q: 'أَيُّ الْمَجْمُوعَاتِ الْآتِيَةِ تَحْتَوِي عَلَى جُمْلَةٍ اسْمِيَّةٍ ثُمَّ جُمْلَةٍ فِعْلِيَّةٍ؟',
+        options: { a: 'الْأَنْهَارُ جَمِيلَةٌ، وَالْأَنْهَارُ كَثِيرَةٌ', b: 'خَلَقَ اللَّهُ الْأَشْجَارَ، وَنُحِبُّ الْأَزْهَارَ', c: 'الْأَنْهَارُ كَثِيرَةٌ، خَلَقَ اللَّهُ الْأَشْجَارَ', d: 'نُحِبُّ الْأَزْهَارَ، خَلَقَ اللَّهُ الْأَشْجَارَ' },
+        answer: 'c',
+        explanation: 'الْأَنْهَارُ كَثِيرَةٌ (Jumlah Ismiyah) diikuti oleh خَلَقَ اللَّهُ الْأَشْجَارَ (Jumlah Fi\'liyah).'
+      },
+
+      // ==================== DARS 6 ====================
+      {
+        id: 51, dars: 'dars6', darsName: 'Dars 6: الْمُذَكَّرُ وَالْمُؤَنَّثُ',
+        q: 'كَمْ نَوْعًا لِلاسْمِ؟',
+        options: { a: 'نَوْعَانِ', b: 'ثَلَاثَةُ أَنْوَاعٍ', c: 'أَرْبَعَةُ أَنْوَاعٍ', d: 'خَمْسَةُ أَنْوَاعٍ' },
+        answer: 'a',
+        explanation: 'Dari segi jenisnya, Isim terbagi menjadi 2 (نَوْعَانِ): Mudzakkar dan Mu\'annats.'
+      },
+      {
+        id: 52, dars: 'dars6', darsName: 'Dars 6: الْمُذَكَّرُ وَالْمُؤَنَّثُ',
+        q: 'مَا الاسْمُ الْمُذَكَّرُ؟',
+        options: { a: 'الاسْمُ الَّذِي يَدُلُّ عَلَى أُنْثَى', b: 'الاسْمُ الَّذِي يَدُلُّ عَلَى ذَكَرٍ', c: 'الاسْمُ الَّذِي يَدُلُّ عَلَى جَمَاعَةٍ', d: 'الاسْمُ الَّذِي يَدُلُّ عَلَى مَكَانٍ' },
+        answer: 'b',
+        explanation: 'Isim Mudzakkar adalah isim yang menunjukkan jenis laki-laki / maskulin (يَدُلُّ عَلَى ذَكَرٍ).'
+      },
+      {
+        id: 53, dars: 'dars6', darsName: 'Dars 6: الْمُذَكَّرُ وَالْمُؤَنَّثُ',
+        q: 'أَيُّ الْأَسْمَاءِ الْآتِيَةِ مُذَكَّرٌ؟',
+        options: { a: 'فَاطِمَةُ', b: 'شَبَكَةٌ', c: 'صَيَّادٌ', d: 'يَدٌ' },
+        answer: 'c',
+        explanation: 'صَيَّادٌ (pemburu/nelayan laki-laki) adalah Isim Mudzakkar. Sedangkan فَاطِمَةُ، شَبَكَةٌ، يَدٌ adalah Mu\'annats.'
+      },
+      {
+        id: 54, dars: 'dars6', darsName: 'Dars 6: الْمُذَكَّرُ وَالْمُؤَنَّثُ',
+        q: 'مَا الاسْمُ الْمُؤَنَّثُ؟',
+        options: { a: 'الاسْمُ الَّذِي يَدُلُّ عَلَى ذَكَرٍ', b: 'الاسْمُ الَّذِي يَدُلُّ عَلَى أُنْثَى', c: 'الاسْمُ الَّذِي يَدُلُّ عَلَى فِعْلٍ', d: 'الاسْمُ الَّذِي يَدُلُّ عَلَى زَمَنٍ' },
+        answer: 'b',
+        explanation: 'Isim Mu\'annats adalah isim yang menunjukkan jenis perempuan / feminin (يَدُلُّ عَلَى أُنْثَى).'
+      },
+      {
+        id: 55, dars: 'dars6', darsName: 'Dars 6: الْمُذَكَّرُ وَالْمُؤَنَّثُ',
+        q: 'أَيُّ الْأَسْمَاءِ الْآتِيَةِ مُؤَنَّثٌ؟',
+        options: { a: 'فَأْرٌ', b: 'صَيَّادٌ', c: 'رَجُلٌ', d: 'فَاطِمَةُ' },
+        answer: 'd',
+        explanation: 'فَاطِمَةُ adalah nama perempuan dan diakhiri Ta Marbuthah (ة).'
+      },
+      {
+        id: 56, dars: 'dars6', darsName: 'Dars 6: الْمُذَكَّرُ وَالْمُؤَنَّثُ',
+        q: 'مَا عَلَامَاتُ التَّأْنِيثِ؟',
+        options: { a: 'التَّاءُ الْمَرْبُوطَةُ، وَالْأَلِفُ الْمَمْدُودَةُ، وَالْأَلِفُ الْمَقْصُورَةُ', b: 'الْوَاوُ، وَالْيَاءُ، وَالْأَلِفُ', c: 'الْهَمْزَةُ، وَالنُّونُ، وَالْيَاءُ', d: 'التَّاءُ الْمَفْتُوحَةُ، وَالْوَاوُ، وَالْيَاءُ' },
+        answer: 'a',
+        explanation: 'Tiga tanda ta\'nits adalah Ta Marbuthah (ة), Alif Mamdudah (اء), dan Alif Maqshurah (ى).'
+      },
+      {
+        id: 57, dars: 'dars6', darsName: 'Dars 6: الْمُذَكَّرُ وَالْمُؤَنَّثُ',
+        q: 'أَيُّ الْكَلِمَاتِ الْآتِيَةِ تَنْتَهِي بِالْأَلِفِ الْمَقْصُورَةِ؟',
+        options: { a: 'شَبَكَةٌ', b: 'كُبْرَى', c: 'فَاطِمَةُ', d: 'يَدٌ' },
+        answer: 'b',
+        explanation: 'كُبْرَى diakhiri dengan Alif Maqshurah (ى).'
+      },
+      {
+        id: 58, dars: 'dars6', darsName: 'Dars 6: الْمُذَكَّرُ وَالْمُؤَنَّثُ',
+        q: 'كَلِمَةُ «يَدٌ» اسْمٌ مُؤَنَّثٌ، وَلَكِنَّهَا ......',
+        options: { a: 'تَنْتَهِي بِالتَّاءِ الْمَرْبُوطَةِ', b: 'تَنْتَهِي بِالْأَلِفِ الْمَمْدُودَةِ', c: 'لَا تَحْمِلُ عَلَامَةً مِنْ عَلَامَاتِ التَّأْنِيثِ', d: 'اسْمٌ مُذَكَّرٌ' },
+        answer: 'c',
+        explanation: 'Kata يَدٌ (tangan) dihukumi Mu\'annats secara penggunaan bahasa Arab meskipun tidak memiliki tanda ta\'nits tertulis.'
+      },
+      {
+        id: 59, dars: 'dars6', darsName: 'Dars 6: الْمُذَكَّرُ وَالْمُؤَنَّثُ',
+        q: 'أَيُّ الْمَجْمُوعَاتِ الْآتِيَةِ تَحْتَوِي عَلَى أَسْمَاءٍ مُؤَنَّثَةٍ فَقَطْ؟',
+        options: { a: 'فَاطِمَةُ، شَبَكَةٌ، كُبْرَى', b: 'صَيَّادٌ، فَأْرٌ، رَجُلٌ', c: 'فَاطِمَةُ، صَيَّادٌ، يَدٌ', d: 'فَأْرٌ، شَبَكَةٌ، كُبْرَى' },
+        answer: 'a',
+        explanation: 'فَاطِمَةُ (تاء مربوطة), شَبَكَةٌ (تاء مربوطة), dan كُبْرَى (ألف مقصورة) semuanya adalah Isim Mu\'annats.'
+      },
+      {
+        id: 60, dars: 'dars6', darsName: 'Dars 6: الْمُذَكَّرُ وَالْمُؤَنَّثُ',
+        q: 'أَيُّ الْعِبَارَاتِ الْآتِيَةِ صَحِيحَةٌ وَفْقًا لِلْقَاعِدَةِ؟',
+        options: { a: 'كُلُّ اسْمٍ مُؤَنَّثٍ لَا بُدَّ أَنْ يَحْمِلَ عَلَامَةَ التَّأْنِيثِ', b: 'الاسْمُ الْمُذَكَّرُ يَدُلُّ عَلَى الْأُنْثَى فَقَطْ', c: 'بَعْضُ الْأَسْمَاءِ الْمُؤَنَّثَةِ لَا عَلَامَةَ لَهَا، مِثْلُ يَدٍ', d: 'كَلِمَةُ «فَاطِمَةُ» اسْمٌ مُذَكَّرٌ' },
+        answer: 'c',
+        explanation: 'Sesuai kaidah, sebagian Isim Mu\'annats tidak memiliki tanda ta\'nits tertulis, contohnya kata يَدٌ.'
+      }
+    ];
+
+    // 3. STATE MANAGEMENT
+    let state = {
+      currentView: 'home',
+      activeMateriId: 'dars1',
+      quizFilter: 'all',
+      quizQuestions: [],
+      currentIndex: 0,
+      userAnswers: {}, // { questionId: 'a' | 'b' | 'c' | 'd' }
+      instantFeedback: true,
+      slideDirection: 'right'
+    };
+
+    const OPTION_LABELS = { a: 'أ', b: 'ب', c: 'ج', d: 'د' };
+
+    // 4. INITIALIZATION
+    document.addEventListener('DOMContentLoaded', () => {
+      renderDarsGrid();
+      renderMateriTabs();
+      renderMateriContent('dars1');
+      setupKeyboardAndTouch();
+    });
+
+    function navigateTo(view) {
+      state.currentView = view;
+      ['home', 'materi', 'quiz', 'result'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.add('hidden');
+      });
+      document.getElementById(`view-${view}`).classList.remove('hidden');
+
+      // Update Navbar active styles
+      const navHome = document.getElementById('nav-home-btn');
+      const navMateri = document.getElementById('nav-materi-btn');
+      if (view === 'materi') {
+        navMateri.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-amberWarm-500 text-indigoRoyal-950 shadow-sm flex items-center gap-1.5';
+        navHome.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-indigoRoyal-900 hover:bg-indigoRoyal-50';
+      } else {
+        navHome.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-indigoRoyal-900 text-white shadow-sm';
+        navMateri.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-indigoRoyal-900 bg-amberWarm-100/80 hover:bg-amberWarm-100 border border-amberWarm-500/30 flex items-center gap-1.5';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 5. RENDER HOME DARS CARDS
+    function renderDarsGrid() {
+      const grid = document.getElementById('dars-grid');
+      grid.innerHTML = MATERI_DATA.map((dars, idx) => `
+        <div class="group bg-white rounded-2xl border border-indigoRoyal-100 hover:border-indigoRoyal-600 p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-indigoRoyal-50 text-indigoRoyal-800 text-xs font-extrabold">${dars.badge}</span>
+              <span class="text-xs font-semibold text-slate-400">10 Soal</span>
+            </div>
+            <h4 class="arabic-text text-xl font-bold text-indigoRoyal-900 mb-1">${dars.arabicTitle}</h4>
+            <p class="text-sm font-bold text-slate-800">${dars.indoTitle}</p>
+            <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">${dars.summary}</p>
+          </div>
+          <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center gap-2">
+            <button onclick="startQuiz('${dars.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-indigoRoyal-900 hover:bg-indigoRoyal-800 text-white text-xs font-bold transition-colors">
+              Mulai Kuis
+            </button>
+            <button onclick="openMateri('${dars.id}')" class="py-2.5 px-3 rounded-xl bg-amberWarm-50 hover:bg-amberWarm-100 text-amberWarm-700 text-xs font-bold transition-colors" title="Baca Ringkasan Materi">
+              Materi
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 6. MATERI SECTION LOGIC
+    function openMateri(darsId) {
+      state.activeMateriId = darsId;
+      navigateTo('materi');
+      renderMateriTabs();
+      renderMateriContent(darsId);
+    }
+
+    function renderMateriTabs() {
+      const tabs = document.getElementById('materi-tabs');
+      tabs.innerHTML = MATERI_DATA.map(d => {
+        const active = d.id === state.activeMateriId;
+        return `
+          <button onclick="openMateri('${d.id}')" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+            active
+              ? 'bg-indigoRoyal-900 text-white shadow-sm'
+              : 'bg-white text-slate-600 hover:bg-indigoRoyal-50 border border-indigoRoyal-100'
+          }">
+            ${d.badge}: ${d.indoTitle.split(' ')[0]}...
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderMateriContent(darsId) {
+      const dars = MATERI_DATA.find(d => d.id === darsId) || MATERI_DATA[0];
+      const container = document.getElementById('materi-content');
+
+      container.innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-indigoRoyal-100">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-amberWarm-100 text-amberWarm-700 text-xs font-extrabold mb-2">${dars.badge}</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-indigoRoyal-900">${dars.indoTitle}</h3>
+          </div>
+          <div class="arabic-text text-2xl sm:text-3xl font-bold text-indigoRoyal-800 bg-indigoRoyal-50/70 px-5 py-2.5 rounded-2xl border border-indigoRoyal-100 self-start md:self-auto">
+            ${dars.arabicTitle}
+          </div>
+        </div>
+
+        <!-- Pengertian Umum -->
+        <div class="bg-alabaster rounded-2xl p-5 border border-indigoRoyal-100/80">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigoRoyal-800 mb-1.5">Pengertian & Konsep Dasar</h4>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">${dars.summary}</p>
+        </div>
+
+        <!-- Kaidah Penting -->
+        <div class="space-y-3">
+          <h4 class="text-sm font-extrabold text-indigoRoyal-900 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amberWarm-500"></span>
+            <span>Qoidah & Poin Penting</span>
+          </h4>
+          <ul class="space-y-2.5">
+            ${dars.kaidah.map(item => `
+              <li class="flex items-start gap-3 text-sm text-slate-700 bg-white p-3.5 rounded-xl border border-slate-100 shadow-2xs">
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-indigoRoyal-100 text-indigoRoyal-900 font-bold text-xs flex items-center justify-center shrink-0">✓</span>
+                <span class="leading-relaxed">${item}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <!-- Tabel Rincian & Contoh -->
+        <div class="space-y-3">
+          <h4 class="text-sm font-extrabold text-indigoRoyal-900 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-indigoRoyal-800"></span>
+            <span>Tabel Penggunaan & Contoh Berharakat</span>
+          </h4>
+          <div class="overflow-x-auto rounded-2xl border border-indigoRoyal-100">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-indigoRoyal-900 text-white text-xs uppercase tracking-wider">
+                  ${dars.tableHeaders.map(h => `<th class="py-3.5 px-4 font-bold">${h}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-indigoRoyal-100 text-sm">
+                ${dars.tableRows.map((row, rIdx) => `
+                  <tr class="${rIdx % 2 === 0 ? 'bg-white' : 'bg-indigoRoyal-50/30'}">
+                    ${row.map(cell => {
+                      const hasArabic = /[\u0600-\u06FF]/.test(cell);
+                      return `<td class="py-3.5 px-4 ${hasArabic ? 'arabic-text text-lg font-bold text-indigoRoyal-950' : 'text-slate-700'}">${cell}</td>`;
+                    }).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CTA Latihan Soal Bab Ini -->
+        <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-indigoRoyal-100">
+          <p class="text-xs sm:text-sm font-medium text-slate-500">Sudah paham kaidah <strong class="text-indigoRoyal-900">${dars.badge}</strong>? Uji langsung dengan 10 soal latihannya.</p>
+          <button onclick="startQuiz('${dars.id}')" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-amberWarm-500 hover:bg-amberWarm-600 text-indigoRoyal-950 font-extrabold text-sm shadow-md transition-all">
+            Latihan Soal ${dars.badge} (10 Soal) →
+          </button>
+        </div>
+      `;
+    }
+
+    // 7. QUIZ ENGINE
+    function startQuiz(filter, customList = null) {
+      state.quizFilter = filter;
+      state.instantFeedback = document.getElementById('opt-instant-feedback').checked;
+      const shouldShuffle = document.getElementById('opt-shuffle').checked;
+
+      let list = customList
+        ? [...customList]
+        : (filter === 'all' ? [...QUESTIONS_DATA] : QUESTIONS_DATA.filter(q => q.dars === filter));
+
+      if (shouldShuffle && !customList) {
+        list = list.sort(() => Math.random() - 0.5);
+      }
+
+      state.quizQuestions = list;
+      state.currentIndex = 0;
+      state.userAnswers = {};
+      state.slideDirection = 'right';
+
+      navigateTo('quiz');
+      renderQuizSlide();
+    }
+
+    function restartCurrentQuiz() {
+      startQuiz(state.quizFilter, state.quizQuestions);
+    }
+
+    function retryWrongQuestions() {
+      const wrongList = state.quizQuestions.filter(q => state.userAnswers[q.id] !== q.answer);
+      if (wrongList.length === 0) return;
+      startQuiz('retry', wrongList);
+    }
+
+    function confirmExitQuiz() {
+      if (Object.keys(state.userAnswers).length === 0 || confirm('Keluar dari kuis ini? Progres jawabanmu saat ini akan direset.')) {
+        navigateTo('home');
+      }
+    }
+
+    function renderQuizSlide() {
+      const q = state.quizQuestions[state.currentIndex];
+      const total = state.quizQuestions.length;
+      const selected = state.userAnswers[q.id];
+
+      // Update Header
+      document.getElementById('quiz-badge').textContent = q.darsName.split(':')[0];
+      document.getElementById('quiz-title').textContent = q.darsName.split(':')[1] || q.darsName;
+      document.getElementById('quiz-counter').textContent = `${state.currentIndex + 1} / ${total}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+
+      // Render Number Pills
+      const pillsContainer = document.getElementById('quiz-pills');
+      pillsContainer.innerHTML = state.quizQuestions.map((item, idx) => {
+        const ans = state.userAnswers[item.id];
+        const isCurrent = idx === state.currentIndex;
+        let pillClass = 'bg-slate-100 text-slate-600 hover:bg-indigoRoyal-100';
+
+        if (ans) {
+          if (state.instantFeedback) {
+            pillClass = ans === item.answer
+              ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+              : 'bg-rose-100 text-rose-800 border border-rose-300';
+          } else {
+            pillClass = 'bg-indigoRoyal-100 text-indigoRoyal-900 border border-indigoRoyal-300';
+          }
+        }
+        if (isCurrent) {
+          pillClass += ' ring-2 ring-amberWarm-500 font-extrabold';
+        }
+
+        return `
+          <button onclick="jumpToSlide(${idx})" class="w-8 h-8 rounded-lg text-xs font-bold shrink-0 transition-all ${pillClass}">
+            ${idx + 1}
+          </button>
+        `;
+      }).join('');
+
+      // Scroll active pill into view
+      const activePill = pillsContainer.children[state.currentIndex];
+      if (activePill) {
+        activePill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+
+      // Render Question Card with Slide Animation
+      const card = document.getElementById('question-card');
+      card.classList.remove('slide-enter-right', 'slide-enter-left');
+      void card.offsetWidth; // Trigger reflow
+      card.classList.add(state.slideDirection === 'right' ? 'slide-enter-right' : 'slide-enter-left');
+
+      const optionsHTML = ['a', 'b', 'c', 'd'].map(key => {
+        const isSelected = selected === key;
+        const isCorrect = q.answer === key;
+        let btnStyle = 'border-slate-200 bg-white hover:border-indigoRoyal-600 hover:bg-indigoRoyal-50/40 text-indigoRoyal-950';
+        let badgeStyle = 'bg-indigoRoyal-50 text-indigoRoyal-900 border-indigoRoyal-200';
+        let statusIcon = '';
+
+        if (selected) {
+          if (state.instantFeedback) {
+            if (isCorrect) {
+              btnStyle = 'border-emerald-500 bg-emerald-50/80 text-emerald-950 ring-1 ring-emerald-500';
+              badgeStyle = 'bg-emerald-600 text-white border-emerald-600';
+              statusIcon = '<span class="text-xs font-extrabold text-emerald-700 mr-auto">✓ Benar</span>';
+            } else if (isSelected && !isCorrect) {
+              btnStyle = 'border-rose-500 bg-rose-50/80 text-rose-950 ring-1 ring-rose-500';
+              badgeStyle = 'bg-rose-600 text-white border-rose-600';
+              statusIcon = '<span class="text-xs font-extrabold text-rose-700 mr-auto">✕ Salah</span>';
+            } else {
+              btnStyle = 'border-slate-100 bg-slate-50/60 text-slate-400 opacity-75';
+            }
+          } else if (isSelected) {
+            btnStyle = 'border-indigoRoyal-800 bg-indigoRoyal-50 text-indigoRoyal-950 ring-1 ring-indigoRoyal-800';
+            badgeStyle = 'bg-indigoRoyal-900 text-white border-indigoRoyal-900';
+          }
+        }
+
+        return `
+          <button onclick="selectOption('${key}')" dir="rtl" class="w-full text-right p-4 rounded-2xl border-2 transition-all flex items-center gap-3.5 group ${btnStyle}">
+            <span class="w-9 h-9 rounded-xl border font-arabic text-lg font-bold flex items-center justify-center shrink-0 transition-colors ${badgeStyle}">
+              ${OPTION_LABELS[key]}
+            </span>
+            <span class="arabic-text text-xl sm:text-2xl font-bold flex-1 leading-relaxed">${q.options[key]}</span>
+            ${statusIcon}
+          </button>
+        `;
+      }).join('');
+
+      // Instant Feedback Explanation Box
+      let feedbackBox = '';
+      if (selected && state.instantFeedback) {
+        const isRight = selected === q.answer;
+        feedbackBox = `
+          <div class="mt-5 p-4 rounded-2xl border ${isRight ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amberWarm-50 border-amberWarm-500/40 text-indigoRoyal-950'}">
+            <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider mb-1 ${isRight ? 'text-emerald-700' : 'text-amberWarm-700'}">
+              <span>${isRight ? '✓ Jawaban Tepat!' : `✕ Kurang Tepat — Kunci Jawaban: (${OPTION_LABELS[q.answer]})`}</span>
+            </div>
+            <p class="text-xs sm:text-sm leading-relaxed">${q.explanation}</p>
+          </div>
+        `;
+      }
+
+      card.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between text-xs text-slate-400 font-semibold mb-4">
+            <span>Soal Nomor ${state.currentIndex + 1}</span>
+            <span>Pilih salah satu jawaban (أ / ب / ج / د)</span>
+          </div>
+          
+          <div dir="rtl" class="bg-alabaster border border-indigoRoyal-100 rounded-2xl p-5 sm:p-6 mb-6">
+            <p class="arabic-text text-2xl sm:text-3xl font-bold text-indigoRoyal-950 leading-loose">
+              ${q.q}
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3">
+            ${optionsHTML}
+          </div>
+        </div>
+        ${feedbackBox}
+      `;
+
+      // Update Navigation Buttons
+      document.getElementById('btn-prev').disabled = state.currentIndex === 0;
+      const nextBtn = document.getElementById('btn-next');
+      const nextLabel = document.getElementById('btn-next-label');
+
+      if (state.currentIndex === total - 1) {
+        nextLabel.textContent = 'Selesai & Lihat Rangkuman';
+        nextBtn.className = 'px-6 py-3 rounded-2xl bg-amberWarm-500 hover:bg-amberWarm-600 text-indigoRoyal-950 font-extrabold text-sm transition-all flex items-center gap-2 shadow-md';
+      } else {
+        nextLabel.textContent = 'Selanjutnya';
+        nextBtn.className = 'px-6 py-3 rounded-2xl bg-indigoRoyal-900 hover:bg-indigoRoyal-800 text-white font-bold text-sm transition-all flex items-center gap-2 shadow-md';
+      }
+    }
+
+    function selectOption(optionKey) {
+      const q = state.quizQuestions[state.currentIndex];
+      state.userAnswers[q.id] = optionKey;
+      renderQuizSlide();
+    }
+
+    function nextSlide() {
+      if (state.currentIndex < state.quizQuestions.length - 1) {
+        state.slideDirection = 'right';
+        state.currentIndex++;
+        renderQuizSlide();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function prevSlide() {
+      if (state.currentIndex > 0) {
+        state.slideDirection = 'left';
+        state.currentIndex--;
+        renderQuizSlide();
+      }
+    }
+
+    function jumpToSlide(idx) {
+      state.slideDirection = idx >= state.currentIndex ? 'right' : 'left';
+      state.currentIndex = idx;
+      renderQuizSlide();
+    }
+
+    // 8. FINISH & WRONG ANSWERS SUMMARY
+    function finishQuiz() {
+      const total = state.quizQuestions.length;
+      let correctCount = 0;
+      const wrongItems = [];
+
+      state.quizQuestions.forEach((q, idx) => {
+        const userAns = state.userAnswers[q.id];
+        if (userAns === q.answer) {
+          correctCount++;
+        } else {
+          wrongItems.push({ ...q, number: idx + 1, userAns });
+        }
+      });
+
+      const wrongCount = total - correctCount;
+      const percent = Math.round((correctCount / total) * 100);
+
+      document.getElementById('score-percent').textContent = `${percent}%`;
+      document.getElementById('score-correct').textContent = correctCount;
+      document.getElementById('score-wrong').textContent = wrongCount;
+      document.getElementById('score-total').textContent = total;
+
+      const heading = document.getElementById('result-heading');
+      if (percent === 100) heading.textContent = 'Mumtaz Jiddan! Sempurna 100%';
+      else if (percent >= 80) heading.textContent = 'Jayyid Jiddan! Hasil Sangat Baik';
+      else if (percent >= 60) heading.textContent = 'Jayyid! Terus Tingkatkan';
+      else heading.textContent = 'Tetap Semangat! Mari Tinjau Kesalahan';
+
+      const retryWrongBtn = document.getElementById('btn-retry-wrong');
+      if (wrongCount === 0) {
+        retryWrongBtn.classList.add('hidden');
+      } else {
+        retryWrongBtn.classList.remove('hidden');
+        retryWrongBtn.textContent = `Ulangi Hanya Soal yang Salah (${wrongCount})`;
+      }
+
+      // Render Wrong Answers Summary
+      const summaryContainer = document.getElementById('wrong-summary-container');
+      if (wrongItems.length === 0) {
+        summaryContainer.innerHTML = `
+          <div class="bg-emerald-50 border border-emerald-200 rounded-3xl p-8 text-center space-y-2">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-600 text-white text-2xl font-bold flex items-center justify-center mx-auto shadow-sm">✓</div>
+            <h3 class="text-xl font-extrabold text-emerald-950">Tidak Ada Jawaban yang Salah!</h3>
+            <p class="text-sm text-emerald-800 max-w-md mx-auto">MasyaAllah, kamu menjawab seluruh ${total} soal dengan benar. Kamu sudah sangat siap menghadapi ASAS 1 Nahwu!</p>
+          </div>
+        `;
+      } else {
+        summaryContainer.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-indigoRoyal-900">Rangkuman Jawaban Salah & Kunci Jawaban Benar</h3>
+              <p class="text-xs sm:text-sm text-slate-500">Ditemukan <strong class="text-rose-600">${wrongItems.length} soal</strong> yang perlu diperbaiki dari total ${total} soal.</p>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            ${wrongItems.map(item => {
+              const userOptionText = item.userAns
+                ? `(${OPTION_LABELS[item.userAns]}) ${item.options[item.userAns]}`
+                : 'Tidak dijawab (Kosong)';
+              const correctOptionText = `(${OPTION_LABELS[item.answer]}) ${item.options[item.answer]}`;
+
+              return `
+                <div class="bg-white rounded-3xl border border-rose-200/80 p-5 sm:p-6 shadow-sm space-y-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-3 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-extrabold">Soal No. ${item.number} • ${item.darsName.split(':')[0]}</span>
+                    <span class="text-xs font-bold text-rose-600">${item.userAns ? 'Jawaban Keliru' : 'Belum Dijawab'}</span>
+                  </div>
+
+                  <div dir="rtl" class="bg-alabaster rounded-2xl p-4 border border-slate-100">
+                    <p class="arabic-text text-xl sm:text-2xl font-bold text-indigoRoyal-950">${item.q}</p>
+                  </div>
+
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <!-- Jawaban User (Salah) -->
+                    <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
+                      <div class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700 mb-1">✕ Jawaban Kamu</div>
+                      <div dir="rtl" class="arabic-text text-lg sm:text-xl font-bold text-rose-950">${userOptionText}</div>
+                    </div>
+
+                    <!-- Kunci Jawaban (Benar) -->
+                    <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-300">
+                      <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 mb-1">✓ Jawaban yang Benar</div>
+                      <div dir="rtl" class="arabic-text text-lg sm:text-xl font-bold text-emerald-950">${correctOptionText}</div>
+                    </div>
+                  </div>
+
+                  <div class="p-3.5 rounded-xl bg-indigoRoyal-50/60 border border-indigoRoyal-100 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    <strong class="text-indigoRoyal-900">Pembahasan Kaidah:</strong> ${item.explanation}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      navigateTo('result');
+    }
+
+    // 9. KEYBOARD & TOUCH SWIPE NAVIGATION
+    function setupKeyboardAndTouch() {
+      document.addEventListener('keydown', (e) => {
+        if (state.currentView !== 'quiz') return;
+        if (e.key === 'ArrowRight') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+      });
+
+      let touchStartX = 0;
+      let touchEndX = 0;
+      const wrapper = document.getElementById('slide-wrapper');
+
+      wrapper.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      wrapper.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 55) {
+          if (diff > 0) nextSlide(); // Swipe left -> Next
+          else prevSlide();          // Swipe right -> Prev
+        }
+      }, { passive: true });
+    }
+  </script>
+</body>
+</html>
